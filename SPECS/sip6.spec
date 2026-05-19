@@ -1,7 +1,7 @@
 %global pypi_name sip
 
 Name:           sip6
-Version:        6.9.0
+Version:        6.14.0
 Release:        1%{?dist}
 Summary:        SIP - Python/C++ Bindings Generator
 %py_provides    python3-sip6
@@ -9,6 +9,8 @@ Summary:        SIP - Python/C++ Bindings Generator
 License:        BSD-2-Clause
 URL:            https://github.com/Python-SIP/sip
 Source0:        %{url}/archive/%{version}/%{pypi_name}-%{version}.tar.gz
+
+Patch:          sip6-lower-setuptools-requirement.patch
 
 BuildArch:      noarch
 
@@ -40,7 +42,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %install
 %pyproject_install
 
-%check
+#check
 #{py3_test_envvars} {python3} -m unittest discover -v -s test
 
 %files
@@ -51,6 +53,10 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %{python3_sitelib}/sipbuild/
 
 %changelog
+* Tue Dec 02 2025 Jan Grulich <jgrulich@redhat.com> - 6.14.0-1
+- 6.14.0
+  Resolves: RHEL-109197
+
 * Mon Dec 09 2024 Jan Grulich <jgrulich@redhat.com> - 6.9.0-1
 - 6.9.0
   Resolves: RHEL-70413
